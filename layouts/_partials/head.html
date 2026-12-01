@@ -6,6 +6,9 @@
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="canonical" href="{{ with .Params.canonical }}{{ . }}{{ else }}{{ .Permalink }}{{ end }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: everything" href="{{ "index.xml" | absURL }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}: notes" href="{{ "notes/index.xml" | absURL }}">

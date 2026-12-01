@@ -147,11 +147,13 @@ a:hover { text-decoration-color: var(--mint); }
   font-weight: 650; font-size: 1.15rem; letter-spacing: -0.01em;
   color: var(--fg); text-decoration: none;
 }
-.site-title::before {
-  content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em;
-  border-radius: 50%; background: var(--gold-soft); vertical-align: 0.08em;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-soft) 20%, transparent);
-}
+.site-title { display: inline-flex; align-items: center; gap: 0.7rem; }
+/* the mark (assets/brand/mark.svg, inlined so it follows the theme switch) */
+.mark { display: block; height: 3.2rem; width: auto; flex: none; overflow: visible; }
+.mark .m { fill: var(--mint); }
+.mark .ms { stroke: var(--mint); stroke-width: 2; }  /* a touch heavier than the source (1.5) so the antler survives header size */
+.mark .g { fill: var(--gold); }
+.mark .bg { fill: var(--bg); }
 .site-title { grid-area: title; }
 .site-header nav { grid-area: nav; justify-self: end; }
 .theme-toggle { grid-area: toggle; }
