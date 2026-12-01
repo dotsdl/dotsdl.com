@@ -126,7 +126,10 @@ Set this up only after `https://dotsdl.com/index.xml` is live on the real domain
 
 - Colors are custom properties at the top of `assets/css/main.css`: mint is the primary accent, gold a sparse one. Text colors meet WCAG AA in light and dark mode; keep that when changing them.
 - Type rule: Source Serif 4 for prose body text, system sans for everything else. The fonts are self-hosted in `static/fonts/` (SIL Open Font License, see `static/fonts/OFL-source-serif-4.txt`).
-- The glow at the top of each page is tinted by the reader's local hour (`assets/js/glow.js`). Preview any hour with `?hour=19`. It lives in a file rather than inline because an inline script stops lychee from reading the rest of the page.
+- The glow at the top of each page is tinted by the reader's local hour (`assets/js/glow.js`). Preview any hour with `?hour=19`.
+- A faint triangular lattice (56px edge, the same tile as datryllic.com) shows only inside the glow and takes its tint. It is `body::before` in `main.css`; `--lattice-a` sets its strength per theme.
+- The header switch flips between light and dark (`assets/js/theme.js`). With no saved choice the site follows the system setting. Choosing the theme that matches the system clears the saved choice, so the site goes back to following the system. Dark tokens appear twice in `main.css`, once for the system setting and once for the switch; keep the two blocks identical.
+- Both scripts are bundled into one file loaded in `<head>`, so a saved theme applies before the first paint. It's a file rather than inline because an inline script stops lychee from reading the rest of the page.
 - Syntax highlighting colors are in `assets/css/chroma.css` and use the same custom properties.
 
 ## Licenses

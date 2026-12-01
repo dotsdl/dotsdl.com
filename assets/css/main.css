@@ -23,10 +23,11 @@
   --border: #dde4dd;
   --mint: #0a7350;          /* links, primary accent (5.5:1 on --bg) */
   --mint-soft: #d5f2e5;     /* fills, selection */
-  /* top-of-page glow: color and strength are retinted by the reader's local hour (see head.html) */
+  /* top-of-page glow: color and strength are retinted by the reader's local hour (assets/js/glow.js) */
   --glow-rgb: 126, 226, 184;
   --glow-k: 1;
   --glow-a: 0.42;
+  --lattice-a: 0.45;        /* lattice lines, as a fraction of the glow color */
   --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
   --gold: #8a6716;          /* gold that must be legible (4.9:1) */
   --gold-soft: #c49a3a;     /* hairlines, markers */
@@ -36,8 +37,10 @@
   --measure: 68ch;
   color-scheme: light dark;
 }
+/* Dark tokens, twice: once for "follow the system" and once for the header switch
+   (html[data-theme], set by assets/js/theme.js). Keep the two blocks identical. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0e1311;
     --bg-raised: #141b18;
     --fg: #e4ebe6;
@@ -49,12 +52,30 @@
     --gold: #d9b45f;
     --gold-soft: #b8933f;
     --code-bg: #121916;
-    --todo-bg: #3a2f10;
-    --todo-fg: #f3d98c;
     --btn-bg: #7ee2b8;
     --btn-fg: #0e1311;
+    --lattice-a: 0.2;
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #0e1311;
+  --bg-raised: #141b18;
+  --fg: #e4ebe6;
+  --muted: #93a39a;
+  --border: #24302b;
+  --mint: #7ee2b8;
+  --mint-soft: #173328;
+  --glow-a: 0.32;
+  --gold: #d9b45f;
+  --gold-soft: #b8933f;
+  --code-bg: #121916;
+  --btn-bg: #7ee2b8;
+  --btn-fg: #0e1311;
+  --lattice-a: 0.2;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -64,6 +85,28 @@ html {
   background:
     radial-gradient(ellipse 130% 560px at 50% -200px, rgba(var(--glow-rgb), calc(var(--glow-a) * var(--glow-k))), transparent 70%) no-repeat,
     var(--bg);
+}
+
+/* Triangular lattice (56px edge, the same tile as datryllic.com), visible only where the glow
+   falls: the glow's color is painted through two masks, the lattice lines and a fading ellipse,
+   so the lines follow the time-of-day tint and the theme. Absolute, not fixed: it scrolls away. */
+body::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 620px;
+  z-index: -1; pointer-events: none;
+  background: rgba(var(--glow-rgb), calc(var(--lattice-a) * var(--glow-k)));
+  --lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M0 24.25H56M0 72.75H56M-14 0 42 97M42 0 98 97M14 0-42 97M70 0 14 97' stroke='%23000' fill='none'/%3E%3C/svg%3E");
+  --fade: radial-gradient(ellipse 75% 440px at 50% -40px, #000 0%, transparent 100%);
+  -webkit-mask-image: var(--lattice), var(--fade);
+  -webkit-mask-size: 56px 97px, 100% 100%;
+  -webkit-mask-position: 50% 0, 0 0;
+  -webkit-mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: var(--lattice), var(--fade);
+  mask-size: 56px 97px, 100% 100%;
+  mask-position: 50% 0, 0 0;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
 }
 
 body {
@@ -96,8 +139,8 @@ a:hover { text-decoration-color: var(--mint); }
 
 /* header */
 .site-header {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: 0.5rem 1.5rem; padding: 2rem 0 1.25rem;
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "title nav toggle";
+  align-items: center; gap: 0.5rem 1.1rem; padding: 2rem 0 1.25rem;
   border-bottom: 1px solid var(--border);
 }
 .site-title {
@@ -109,10 +152,34 @@ a:hover { text-decoration-color: var(--mint); }
   border-radius: 50%; background: var(--gold-soft); vertical-align: 0.08em;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-soft) 20%, transparent);
 }
+.site-title { grid-area: title; }
+.site-header nav { grid-area: nav; justify-self: end; }
+.theme-toggle { grid-area: toggle; }
+@media (max-width: 40rem) {
+  .site-header { grid-template-columns: 1fr auto; grid-template-areas: "title toggle" "nav nav"; }
+  .site-header nav { justify-self: start; }
+}
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; }
 .site-header nav a:hover { color: var(--fg); }
 .site-header nav a[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--mint); }
+
+/* light/dark switch: shown only when JS runs (theme.js adds .js); the icon shows the theme you'd switch to */
+html:not(.js) .theme-toggle { display: none; }
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; margin: -0.4rem -0.4rem -0.4rem 0;
+  padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.theme-toggle:hover { color: var(--fg); background: color-mix(in srgb, var(--mint) 12%, transparent); }
+.theme-toggle svg { width: 1.05rem; height: 1.05rem; display: block; }
+.theme-toggle .to-light { display: none; }
+:root[data-theme="dark"] .theme-toggle .to-light { display: block; }
+:root[data-theme="dark"] .theme-toggle .to-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .to-light { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .to-dark { display: none; }
+}
 
 main { padding: 2rem 0 3.5rem; }
 
@@ -208,6 +275,7 @@ th { font-weight: 600; }
 .site-footer a:hover { color: var(--mint); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { body::before, .theme-toggle { display: none; } }
 
 /* Type rule: serif for prose body text (notes, essays, About, Now); sans for everything else
    (titles, headings, navigation, metadata, listings, cards, subscribe box). */
