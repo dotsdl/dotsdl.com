@@ -1,5 +1,5 @@
 ---
-title: "dotsdl"
+title: "David L. Dotson"
 ---
 
 <!-- TODO(David): one-line thesis of what this site is about. -->

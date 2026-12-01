@@ -1,6 +1,6 @@
 baseURL = "https://dotsdl.com/"
 locale = "en-US"
-title = "dotsdl"
+title = "David L. Dotson"
 enableRobotsTXT = true
 
 [params]
