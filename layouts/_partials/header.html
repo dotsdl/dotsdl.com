@@ -1,5 +1,5 @@
 <header class="site-header">
-  <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <a class="site-title" href="{{ "/" | relURL }}">{{ (resources.Get "brand/mark.svg").Content | safeHTML }}<span>{{ site.Title }}</span></a>
   <nav aria-label="Main">
     <ul>
     {{- range site.Menus.main }}

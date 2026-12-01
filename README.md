@@ -119,11 +119,11 @@ Set this up only after `https://dotsdl.com/index.xml` is live on the real domain
 ### 5. Content before launch
 
 - [ ] Replace every `TODO(David)`: `make check` lists them (home thesis and intro, About, Now, project descriptions and roles, the two `hugo.toml` params).
-- [ ] Replace the placeholder social card `static/images/card.png` (1200×630).
 - [ ] Have two or three real posts ready, then delete the three sample posts (`content/notes/*sample*`, `content/essays/sample-essay`).
 
 ## Theme notes
 
+- The mark (a stag on a triangular lattice) lives in `brand/`; see `brand/README.md` for which file is used where.
 - Colors are custom properties at the top of `assets/css/main.css`: mint is the primary accent, gold a sparse one. Text colors meet WCAG AA in light and dark mode; keep that when changing them.
 - Type rule: Source Serif 4 for prose body text, system sans for everything else. The fonts are self-hosted in `static/fonts/` (SIL Open Font License, see `static/fonts/OFL-source-serif-4.txt`).
 - The glow at the top of each page is tinted by the reader's local hour (`assets/js/glow.js`). Preview any hour with `?hour=19`.
