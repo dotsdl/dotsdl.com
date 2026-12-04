@@ -13,7 +13,7 @@
   src: url("/fonts/source-serif-4-wght-italic.woff2") format("woff2");
 }
 
-/* dotsdl.com theme: mint (curiosity, experimentation) + gold (quiet accent).
+/* broaderthings.org theme: mint (curiosity, experimentation) + gold (quiet accent).
    Text-bearing colors meet WCAG AA in both schemes; --gold-soft is decorative only. */
 :root {
   --bg: #f6f8f4;
