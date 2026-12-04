@@ -1,4 +1,6 @@
-# dotsdl.com
+# broaderthings.org
+
+**the broader things**: the writing of David L. Dotson.
 
 Personal site: short build logs in `/notes`, longer pieces in `/essays`. Static Hugo site with a small custom theme, deployed to GitHub Pages by GitHub Actions. New posts reach email subscribers through Buttondown's RSS-to-email.
 
@@ -74,7 +76,7 @@ These happen outside the repo. Do them in this order.
 
 ### 1. Domain and DNS
 
-- [ ] Confirm the registrar for `dotsdl.com` and that you can edit its DNS.
+- [x] Confirm the registrar for `broaderthings.org` and that you can edit its DNS.
 - [ ] Apex records pointing at GitHub Pages ([GitHub's docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)):
 
   | Type | Name | Value |
@@ -89,23 +91,29 @@ These happen outside the repo. Do them in this order.
   | AAAA | `@` | `2606:50c0:8003::153` |
   | CNAME | `www` | `dotsdl.github.io` |
 
-- [ ] Verify the domain for your GitHub account (Settings → Pages → Add a domain). This adds a `_github-pages-challenge-dotsdl` TXT record and stops anyone else's repo from claiming the domain.
+  As of 2026-12-03 the A records and `www` resolve; the four AAAA records are missing.
+
+- [ ] Verify the domain for your GitHub account (Settings → Pages → Add a domain). This adds a `_github-pages-challenge-dotsdl` TXT record and stops anyone else's repo from claiming the domain. (`dotsdl.com` is verified; `broaderthings.org` is not yet.)
 
 ### 2. GitHub repository
 
-- [ ] Create the public repo `dotsdl/dotsdl.com` and push `main`.
+- [x] Public repo `dotsdl/broaderthings.org` (renamed from `dotsdl/dotsdl.com`; the 2025 site is archived as `dotsdl/broaderthings-2025`).
 - [ ] Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-- [ ] Settings → Pages → Custom domain: `dotsdl.com`. With Actions deployments this setting is what counts; `static/CNAME` is kept as a record of the domain but GitHub ignores it here.
+- [ ] Settings → Pages → Custom domain: `broaderthings.org`. With Actions deployments this setting is what counts; `static/CNAME` is kept as a record of the domain but GitHub ignores it here.
 - [ ] Tick **Enforce HTTPS** once the certificate is issued (can take up to a day after DNS resolves).
 - [ ] Optional: protect `main` so that PRs must pass the "Build and deploy / build" check. If you do, let yourself bypass it, or `make publish`'s direct push to `main` will be rejected.
 
+### 2b. dotsdl.com
+
+`dotsdl.com` was this site's first domain. It is now served by `dotsdl/dotsdl.com-redirect`, whose 404 page sends every path to the same path on `broaderthings.org`. Its DNS stays as it is.
+
 ### 3. Buttondown (email)
 
-Set this up only after `https://dotsdl.com/index.xml` is live on the real domain, so the feed item IDs Buttondown records are the final permalinks.
+Set this up only after `https://broaderthings.org/index.xml` is live on the real domain, so the feed item IDs Buttondown records are the final permalinks.
 
 - [ ] Create the account and newsletter.
 - [ ] Add a custom sending domain and the SPF and DKIM DNS records Buttondown gives you.
-- [ ] Set up RSS-to-email on **`https://dotsdl.com/index.xml`** (the combined feed: every note and essay, full content).
+- [ ] Set up RSS-to-email on **`https://broaderthings.org/index.xml`** (the combined feed: every note and essay, full content).
 - [ ] Start in **draft** mode: each new post becomes a draft email you review. Switch to auto-send once a few look right.
 - [ ] Send yourself a test of the sample math essay and check that it reads acceptably. The post opens with a "Best read on the site" link because many email clients don't render MathML.
 - [ ] If Buttondown offers subscribers a digest (batched) delivery option, turn it on so readers can choose it. The site sends every post by default and needs no scheduled job either way.
