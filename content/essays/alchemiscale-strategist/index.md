@@ -174,10 +174,6 @@ All `Strategy`s submitted by users are performed server-side by the `Strategist`
 This service directly interfaces with the state and object stores in the same way as the API services do, minimizing latency and complexity.
 
 ```mermaid
----
-config:
-  theme: neutral
----
 graph LR;
 
     subgraph user client

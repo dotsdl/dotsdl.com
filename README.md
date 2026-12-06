@@ -55,6 +55,8 @@ Essays also take `series: [name]` for multi-part pieces. Images go in the post's
 
 Math: `\( … \)` inline, `$$ … $$` or `\[ … \]` for display. It is rendered to MathML at build time; no math JavaScript loads.
 
+Diagrams: a fenced ```` ```mermaid ```` block is drawn with [Mermaid](https://mermaid.js.org) in the browser, in the site's colors, and redrawn when the light/dark theme changes. Pages without one load no diagram code. Feed readers and visitors without JavaScript see the diagram source as a code block, and the feed item opens with a "Best read on the site" line. Don't set a Mermaid `theme` in a diagram's own config; it would override the site colors.
+
 **URLs are frozen.** Permalinks are `/notes/<slug>/` and `/essays/<slug>/`, and feed item IDs are those permalinks. Changing a slug after publishing breaks inbound links and makes Buttondown send the post again.
 
 ## Deployment
@@ -140,6 +142,12 @@ Set this up only after `https://broaderthings.org/index.xml` is live on the real
 - Both scripts are bundled into one file loaded in `<head>`, so a saved theme applies before the first paint. It's a file rather than inline because an inline script stops lychee from reading the rest of the page.
 - Syntax highlighting colors are in `assets/css/chroma.css` and use the same custom properties.
 
+## Mermaid
+
+Mermaid's ESM build is vendored in `static/vendor/mermaid-<version>/`. It is the minified entry point plus its chunks, so a page fetches only the diagram types it uses (about 240 KB gzipped for flowcharts plus state diagrams). `SOURCE` in that directory records the npm tarball and its checksum. To upgrade, run `scripts/vendor-mermaid.sh <version>`, which checks the tarball against the npm registry's sha512. Then change the version in `assets/js/diagrams.js`, delete the old directory, and look at a page with diagrams in both themes.
+
+The diagram code is `layouts/_markup/render-codeblock-mermaid.html` (marks the page), `layouts/_partials/diagrams.html` (loaded from `baseof.html` only on marked pages), and `assets/js/diagrams.js` (theme colors, redraw on theme change, and a 75% floor on scaling so labels stay readable; past that the diagram scrolls sideways).
+
 ## Licenses
 
-Code and templates: MIT (`LICENSE`). Posts and other writing in `content/`: CC BY 4.0 (`LICENSE-content`). Source Serif 4: SIL OFL 1.1.
+Code and templates: MIT (`LICENSE`). Posts and other writing in `content/`: CC BY 4.0 (`LICENSE-content`). Source Serif 4: SIL OFL 1.1. Mermaid: MIT (`static/vendor/mermaid-*/LICENSE`, with its third-party notices alongside).
